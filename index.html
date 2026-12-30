@@ -1,0 +1,565 @@
+<!DOCTYPE HTML>
+<html lang=en>
+<head>
+	<style>
+		* {
+			box-sizing: border-box;
+			margin: 0;
+			padding: 0;
+		}
+		.game-stage {
+			position: relative;
+			width: 100vw;
+			height: 100vh;
+			overflow: hidden;
+			background-color: yellow;
+		}
+		.bg {
+			overflow: hidden;
+			position: absolute;
+			top: 0;
+			height: 100vh;
+			width: 200vh;
+			background-color: mintcream;
+		}
+		.bg img {
+			position: absolute;
+			top: 0;
+			left: 0;
+			height: 100vh;
+			width: 200vh;
+			display: block;
+		}
+		.bg img.npc {
+			position: absolute;
+			top: 500px;
+			height: 25%;
+			left: 75vh;
+			width: auto;
+			display: block;
+		}
+		#mc {
+			position: absolute;
+			top: 500px;
+			left: 100px;
+			height: 25%;
+			width: auto;
+			display: block;
+		}
+		#text-box {
+			position: absolute;
+			height: 80vh;
+			width: 80vw;
+			top: 10vh;
+			left: 10vw;
+			text-align: center; /* multiline center */
+			display: flex;
+			justify-content: center; /*horizontal */
+			align-items: center; /* vertical */
+			background-color: darkorange;
+			font-family: Courier;
+			color: whitesmoke;
+			display: none;
+			border: 10px dotted tomato;
+			border-radius: 25px;
+			padding: 20px;
+			font-size: 50px;
+		}
+		#point-box {
+			position: absolute;
+			height: 5vh;
+			width: 20vw;
+			top: 2vh;
+			left: 2vw;
+			text-align: center; /* multiline center */
+			display: flex;
+			justify-content: center; /*horizontal */
+			align-items: center; /* vertical */
+			background-color: darkorange;
+			font-family: Courier;
+			color: whitesmoke;
+			display: block;
+			border: 5px solid tomato;
+			border-radius: 25px;
+			padding: 10px;
+			font-size: 20px;
+		}
+		#startpoint {
+			position: absolute;
+			height: 40vh;
+			width: 60vw;
+			top: 30vh;
+			left: 20vw;
+			text-align: center; /* multiline center */
+			display: flex;
+			justify-content: center; /*horizontal */
+			align-items: center; /* vertical */
+			background-color: mediumturquoise;
+			font-family: Courier;
+			color: whitesmoke;
+			display: flex;
+			border: 5px solid salmon;
+			border-radius: 25px;
+			padding: 25px;
+			font-size: 30px;
+		}
+		#continue {
+			position: absolute;
+			height: 20vh;
+			width: 50vw;
+			top: 40vh;
+			left: 25vw;
+			text-align: center; /* multiline center */
+			display: flex;
+			justify-content: center; /*horizontal */
+			align-items: center; /* vertical */
+			background-color: MediumSeaGreen;
+			font-family: Courier;
+			color: whitesmoke;
+			display: none;
+			border: 5px solid DarkSeaGreen;
+			border-radius: 9999px;
+			padding: 20px;
+			font-size: 40px;
+		}
+		.buttons {
+			position: absolute;
+			height: 12vh;
+			width: 37vw;
+			text-align: center; /* multiline center */
+			display: flex;
+			justify-content: center; /*horizontal */
+			align-items: center; /* vertical */
+			background-color: floralwhite;
+			font-family: Courier;
+			color: dimgray;
+			display: none;
+			border: 5px solid indianred;
+			border-radius: 20px;
+			padding: 10px;
+			font-size: 20px;
+		}
+	</style>
+	<script>
+		const questions = [
+		  {
+		    question: "In the 'Woman Yelling at a Cat' meme, what food is on the plate in front of Smudge?",
+		    options: ["A plate of salad", "A bowl of soup", "A slice of pizza", "A stack of pancakes"],
+		    answer: 0 // index of the correct option (0 = first item)
+		  },
+		  {
+		    question: "What breakfast pastry makes up Nyan Cat's body?",
+		    options: ["A waffle", "A Pop-Tart", "A croissant", "A donut"],
+		    answer: 1
+		  },
+		  {
+		    question: "Some months have 31 days, and others have 30 days. How many months have 28 days?",
+		    options: ["1 month", "2 months", "6 months", "12 months"],
+		    answer: 3
+		  },
+		  {
+		    question: "If you overtake the person in second place in a race, what place are you in now?",
+		    options: ["First place", "Second place", "Third place", "Last place"],
+		    answer: 1
+		  },
+		  {
+		    question: "What weighs more: a pound of feathers or a pound of bricks?",
+		    options: ["A pound of bricks", "A pound of feathers", "They weigh the same", "It depends on gravity"],
+		    answer: 2
+		  },
+		  {
+		    question: "An electric train is traveling north at 60 mph, and the wind is blowing south at 20 mph. Which way does the smoke blow?",
+		    options: ["South", "North", "East", "There is no smoke"],
+		    answer: 3
+		  },
+		  {
+		    question: "A farmer has 17 sheep. All but 9 run away. How many sheep are left?",
+		    options: ["9 sheep", "8 sheep", "17 sheep", "0 sheep"],
+		    answer: 0
+		  },
+		  {
+		    question: "A doctor gives you 3 pills and tells you to take one every half hour. How long do the pills last?",
+		    options: ["1.5 hours", "1 hour", "2 hours", "30 minutes"],
+		    answer: 1
+		  },
+		  {
+		    question: "If you divide 30 by half and add 10, what do you get?",
+		    options: ["25", "40", "70", "15"],
+		    answer: 2
+		  },
+		  {
+		    question: "A plane crashes right on the border between the United States and Canada. Where do they bury the survivors?",
+		    options: ["United States", "Canada", "Nearest capital", "You don't bury survivors"],
+		    answer: 3
+		  },
+		  {
+		    question: "How many of each animal did Moses take onto the ark?",
+		    options: ["Zero—that was Noah", "Two", "Seven", "One"],
+		    answer: 0
+		  },
+		  {
+		    question: "A rooster lays an egg on the very peak of a pointed barn roof. Which side does it roll down?",
+		    options: ["The left side", "Neither—roosters don't lay eggs", "The right side", "It stays on the peak"],
+		    answer: 1
+		  },
+		  {
+		    question: "Before Mount Everest was discovered, what was the tallest mountain on Earth?",
+		    options: ["K2", "Mount Kilimanjaro", "Mount Everest", "Mount Fuji"],
+		    answer: 2
+		  },
+		  {
+		    question: "How far can a dog run into the woods?",
+		    options: ["Until it gets tired", "All the way through", "One mile", "Halfway"],
+		    answer: 3
+		  },
+		  {
+		    question: "Which weighs more: a ton of feathers or a ton of gold?",
+		    options: ["They weigh the same", "A ton of gold", "A ton of feathers", "Depends on altitude"],
+		    answer: 0
+		  },
+		  {
+		    question: "A bat and a ball cost $1.10 in total. The bat costs $1.00 more than the ball. How much does the ball cost?",
+		    options: ["$0.10", "$0.05", "$0.15", "$0.01"],
+		    answer: 1
+		  },
+		  {
+		    question: "How much dirt is in a hole that is 2 feet wide, 3 feet long, and 4 feet deep?",
+		    options: ["24 cubic feet", "12 cubic feet", "None", "9 cubic feet"],
+		    answer: 2
+		  },
+		  {
+		    question: "Do they have a 4th of July in England?",
+		    options: ["No", "Only in London", "Only on leap years", "Yes—it comes right after July 3rd"],
+		    answer: 3
+		  },
+		  {
+		    question: "What color is the black box on a commercial airplane?",
+		    options: ["Bright orange", "Matte black", "Metallic silver", "Dark gray"],
+		    answer: 0
+		  },
+		  {
+		    question: "A man builds a rectangular house where all four walls face south. A bear walks past. What color is the bear?",
+		    options: ["Brown", "White", "Black", "Grizzly"],
+		    answer: 1
+		  },
+		  {
+		    question: "If you have a bowl with 6 apples and you take away 4, how many apples do you have?",
+		    options: ["2 apples", "6 apples", "4 apples", "10 apples"],
+		    answer: 2
+		  },
+		  {
+		    question: "A cowboy rode into town on Friday, stayed three days, and left on Friday. How is that possible?",
+		    options: ["He traveled across time zones", "It was a leap week", "He slept for 4 days", "His horse was named Friday"],
+		    answer: 3
+		  },
+		  {
+		    question: "How many birthdays does the average man have?",
+		    options: ["One", "75", "80", "18"],
+		    answer: 0
+		  },
+		  {
+		    question: "In the Olympics, which medals are made mostly of silver?",
+		    options: ["Only the silver medal", "Both the gold and silver medals", "All three medals", "Only the gold medal"],
+		    answer: 1
+		  },
+		  {
+		    question: "Which country makes Panama hats?",
+		    options: ["Panama", "Colombia", "Ecuador", "Mexico"],
+		    answer: 2
+		  },
+		  {
+		    question: "In which month is the Russian October Revolution commemorated on the modern Gregorian calendar?",
+		    options: ["October", "September", "December", "November"],
+		    answer: 3
+		  },
+		  {
+		    question: "How long did the Hundred Years' War between England and France last?",
+		    options: ["116 years", "100 years", "99 years", "105 years"],
+		    answer: 0
+		  },
+		  {
+		    question: "Which animal is the Canary Islands named after?",
+		    options: ["Canary birds", "Dogs", "Cats", "Horses"],
+		    answer: 1
+		  },
+		  {
+		    question: "If you freeze 1 liter of water, does its volume stay the same, shrink, or expand?",
+		    options: ["Stays the same", "Shrinks", "Expands", "Disappears"],
+		    answer: 2
+		  },
+		  {
+		    question: "Where were modern fortune cookies actually invented?",
+		    options: ["China", "Hong Kong", "Taiwan", "Japan / United States (California)"],
+		    answer: 3
+		  },
+		  {
+		    question: "Which continent contains no active volcanoes?",
+		    options: ["Australia", "Antarctica", "Europe", "South America"],
+		    answer: 0
+		  },
+		  {
+		    question: "In English, what is the only letter that does NOT appear in any U.S. state name?",
+		    options: ["Z", "Q", "X", "J"],
+		    answer: 1
+		  },
+		  {
+		    question: "If you drop a hammer and a feather at the exact same time on the Moon, which hits the ground first?",
+		    options: ["The hammer", "The feather", "They hit at the same time", "Neither falls"],
+		    answer: 2
+		  },
+		  {
+		    question: "If it takes 5 machines 5 minutes to make 5 widgets, how long does it take 100 machines to make 100 widgets?",
+		    options: ["100 minutes", "20 minutes", "1 minute", "5 minutes"],
+		    answer: 3
+		  },
+		  {
+		    question: "In a lake, there is a patch of lily pads that doubles in size every day. If it takes 48 days to cover the entire lake, how long does it take to cover half the lake?",
+		    options: ["47 days", "24 days", "46 days", "12 days"],
+		    answer: 0
+		  },
+		  {
+		    question: "What is the rarest blood type among the standard ABO/Rh groups?",
+		    options: ["O negative", "AB negative", "B negative", "A negative"],
+		    answer: 1
+		  },
+		  {
+		    question: "Which country has the most pyramids in the world?",
+		    options: ["Egypt", "Mexico", "Sudan", "Peru"],
+		    answer: 2
+		  },
+		  {
+		    question: "Which is technically a berry according to botany?",
+		    options: ["Strawberry", "Raspberry", "Blackberry", "Banana"],
+		    answer: 3
+		  },
+		  {
+		    question: "What do you call a group of crows?",
+		    options: ["A murder", "A flock", "A pack", "A herd"],
+		    answer: 0
+		  },
+		  {
+		    question: "If you write down every whole number from 1 to 100, how many times will you write the digit 9?",
+		    options: ["19 times", "20 times", "10 times", "11 times"],
+		    answer: 1
+		  },
+		  {
+		    question: "A clock strikes 6 times in 5 seconds. Assuming each strike is instantaneous, how long does it take to strike 12 times?",
+		    options: ["10 seconds", "12 seconds", "11 seconds", "9 seconds"],
+		    answer: 2
+		  },
+		  {
+		    question: "Which planet in our solar system has the hottest average surface temperature?",
+		    options: ["Mercury", "Mars", "Jupiter", "Venus"],
+		    answer: 3
+		  },
+		  {
+		    question: "How many legs does a lobster have in total (including its front claws)?",
+		    options: ["10", "8", "6", "12"],
+		    answer: 0
+		  },
+		  {
+		    question: "Which U.S. state is closest to the continent of Africa?",
+		    options: ["Florida", "Maine", "Georgia", "North Carolina"],
+		    answer: 1
+		  },
+		  {
+		    question: "What is the capital of Australia?",
+		    options: ["Sydney", "Melbourne", "Canberra", "Perth"],
+		    answer: 2
+		  },
+		  {
+		    question: "If you add a number to itself and then subtract it, you always get the original number. What is the only number that cannot be used as a divisor in math?",
+		    options: ["1", "-1", "Infinity", "0"],
+		    answer: 3
+		  },
+		  {
+		    question: "In a standard year (not a leap year), which day of the week matches January 1st and December 31st?",
+		    options: ["They are always the same day of the week", "December 31st is one day later", "December 31st is one day earlier", "They depend on the month of February"],
+		    answer: 0
+		  },
+		  {
+		    question: "Which country invented French fries?",
+		    options: ["France", "Belgium", "United States", "Netherlands"],
+		    answer: 1
+		  },
+		  {
+		    question: "If you pass a runner who is in last place in a race, what happened?",
+		    options: ["You are now in last place", "You are in second-to-last", "That's impossible", "You won the race"],
+		    answer: 2
+		  },
+		  {
+		    question: "A snail climbs 3 feet up a 10-foot wall every day, and slips back 2 feet every night. How many days does it take to reach the top?",
+		    options: ["10 days", "9 days", "7 days", "8 days"],
+		    answer: 3
+		  },
+		  {
+		    question: "If you look in a flat mirror and raise your right hand, which hand does your reflection appear to raise?",
+		    options: ["Its left hand (still on the right side of the mirror)", "Its right hand", "Both hands", "Neither hand"],
+		    answer: 0
+		  }
+		];
+	</script>
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+	<div class="game-stage">
+		<div class="bg" style="left: 0;">
+ 			<img src="images/bg.png" alt="background1">
+ 			<img class="npc" src="images/npc1.png" alt="nonplayerchar1">
+		</div>
+		<div class="bg" style="left: 200vh;">
+			<img src="images/bg.png" alt="background2">
+			<img class="npc" src="images/npc1.png" alt="nonplayerchar2">
+		</div>
+		<div class="bg" style="left: -200vh;">
+			<img src="images/bg.png" alt="background3">
+			<img class="npc" src="images/npc1.png" alt="nonplayerchar3">
+		</div>
+		<img id="mc" src="images/idle1.png">
+		<div id="text-box"><b>Question</b></div>
+		<button class="buttons" style="left: 12vw; bottom: 30vh;">Button1</button>
+		<button class="buttons" style="right: 12vw; bottom: 30vh;">Button2</button>
+		<button class="buttons" style="left: 12vw; bottom: 15vh;">Button3</button>
+		<button class="buttons" style="right: 12vw; bottom: 15vh;">Button4</button>
+		<div id="point-box">0 calo</div>
+		<button id="continue"><b>CONTINUE</b></button>
+		<div id="startpoint">You are the orange cat. Mommi seh you fat. But you no fat you fluffi no no mi put on a diet. Now mommi have told you to do exercise, so you have decided to take a walk. You have to lose 500 calo before mommi goes home (Answer the questions by the white cat to lose calo). Press Left/Right Arrow to start exercise.</div>
+	</div>
+	<script>
+		const start = document.getElementById("startpoint");
+		const character = document.getElementById("mc");
+		const np_char = document.querySelectorAll(".npc")
+		const frames = [
+			"images/idle1.png",
+			"images/walk1.png",
+			"images/walk2.png",
+			"images/idle2.png",
+			"images/walk3.png",
+			"images/walk4.png",
+		]
+		let frameIndex = 0;
+		let walkTimer = null;
+		let currentKey = null;
+		function moveCharacter() {
+			frameIndex = (frameIndex + 1) % frames.length;
+			character.src = frames[frameIndex];
+		}
+		window.addEventListener("keydown", (event) => {
+			if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+			start.style.display = "none";
+			if (event.key === "ArrowRight") character.style.transform = "scaleX(-1)";
+			else character.style.transform = "scaleX(1)";
+			currentKey = event.key;
+			if (walkTimer === null) walkTimer = setInterval(moveCharacter, 144);
+		});
+		window.addEventListener("keyup", (event) => {
+			if (event.key === currentKey) {
+				clearInterval(walkTimer);
+				currentKey = null;
+				walkTimer = null;
+				frameIndex = 0;
+				character.src = frames[frameIndex];
+			}
+		});
+		let backGround = document.querySelectorAll(".bg");
+		let backgroundSlider = null;
+		let current = null;
+		let pos = 0;
+		window.addEventListener("keydown", (event) => {
+			if (backgroundSlider === null) {
+				current = event.key;
+				if (event.key === "ArrowLeft") {
+					backgroundSlider = setInterval(() => {
+					pos += 5;
+					backGround[0].style.left = pos + "vh";
+					backGround[1].style.left = 200 + pos + "vh";
+					backGround[2].style.left = -200 + pos + "vh";
+					if (pos === 200) pos = 0;
+				}, 144)
+				} else if (event.key === "ArrowRight") {
+					backgroundSlider = setInterval(() => {
+					pos -= 5;
+					backGround[0].style.left = pos + "vh";
+					backGround[1].style.left = 200 + pos + "vh";
+					backGround[2].style.left = -200 + pos + "vh";
+					if (pos === -200) pos = 0;
+				}, 144)
+				}
+			}
+		});
+		window.addEventListener("keyup", (event) => {
+			if (event.key === current) {
+				clearInterval(backgroundSlider);
+				backgroundSlider = null;
+				current = null;
+			}
+		});
+		let allButtons = document.querySelectorAll(".buttons");
+		let meet = 0;
+		let haveMeet = 0;
+		function TextBoxAppear() {
+			const mcBox = mc.getBoundingClientRect();
+			let allow = 0;
+			let npBox;
+			for (let i = 0; i < 3; i++) {
+				npBox = np_char[i].getBoundingClientRect();
+				if (Math.abs(npBox.left - mcBox.left) <= 200) allow = 1;
+			}
+			if (allow === 1 ) {
+				if (haveMeet === 0) {
+					document.getElementById("text-box").style.display = "block";
+					document.getElementById("text-box").innerHTML = questions[meet].question;
+					for (let i = 0; i < 4; i++) {
+						allButtons[i].style.display = "block";
+						allButtons[i].innerHTML = questions[meet].options[i];
+					}
+					haveMeet = 1;
+				}
+			}
+			else {
+				document.getElementById("text-box").style.display = "none";
+				for (let i = 0; i < 4; i++) {
+					allButtons[i].style.display = "none";
+					haveMeet = 0;
+				}
+			}
+		}
+		let TextBox = setInterval(TextBoxAppear, 144);
+		let pointCounter = 0;
+		let rightAnswerIndex;
+		const continueBlock = document.getElementById("continue");
+		window.addEventListener("click", (event) => {
+			if (event.target === continueBlock) {
+				for (let i = 0; i < 4; i++) {
+					allButtons[i].style.display = "none";
+					allButtons[i].style.backgroundColor = "floralwhite";
+					allButtons[i].style.color = "dimgray";
+				}
+				document.getElementById("text-box").style.display = "none";
+				continueBlock.style.display = "none";
+				meet += 1;
+				haveMeet = 1;
+			}
+			if (event.target !== allButtons[0] && event.target !== allButtons[1] &&
+				event.target !== allButtons[2] && event.target !== allButtons[3]) return;
+			rightAnswerIndex = questions[meet].answer;
+			if (event.target !== allButtons[rightAnswerIndex]) { 
+				event.target.style.backgroundColor = "Tomato";
+				event.target.style.color = "Ivory";
+			}
+			else pointCounter += 10;
+			document.getElementById("point-box").innerHTML = pointCounter + " calo";
+			allButtons[rightAnswerIndex].style.backgroundColor = "ForestGreen";
+			allButtons[rightAnswerIndex].style.color = "Ivory";
+			continueBlock.style.display = "flex";
+			if (meet === 51) {
+				if (pointCounter < 500) {
+					start.innerHTML = "Mommi seh mi fat. Reload the page to play again!";
+				} else {
+					start.innerHTML = "Mi no fat mi fluffi"
+				}
+				start.style.display = "flex";
+			}
+		});
+	</script>
+</body>
