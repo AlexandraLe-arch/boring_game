@@ -84,6 +84,28 @@
 			padding: 10px;
 			font-size: 20px;
 		}
+		#restart {
+			position: absolute;
+			height: 5vh;
+			width: 20vw;
+			top: 9vh;
+			left: 2vw;
+			text-align: center; /* multiline center */
+			display: flex;
+			justify-content: center; /*horizontal */
+			align-items: center; /* vertical */
+			background-color: tomato;
+			font-family: Courier;
+			color: whitesmoke;
+			display: block;
+			border: 5px solid tomato;
+			border-radius: 25px;
+			padding: 10px;
+			font-size: 20px;
+		}
+		#restart:hover, #restart:active {
+			background-color : DarkRed;
+		}
 		#startpoint {
 			position: absolute;
 			height: 40vh;
@@ -430,8 +452,9 @@
 		<button class="buttons" style="left: 12vw; bottom: 15vh;">Button3</button>
 		<button class="buttons" style="right: 12vw; bottom: 15vh;">Button4</button>
 		<div id="point-box">0 calo</div>
+		<button type="button" id="restart" onclick="reStart()">Restart</>
 		<button id="continue"><b>Click to CONTINUE</b></button>
-		<div id="startpoint">You are the orange cat. Mommi seh you fat. But you no fat you fluffi no no mi put on a diet. Still mommi doesn't believe you, so you've decided to lost some fats by taking a walk. You have to lose 500 calo before mommi  home (Answer the questions by the white cat to lose calo). <br> Hold Left/Right Arrow for 2 seconds to start the game. Hold Left/Right Arrow to control the cat.</div>
+		<div id="startpoint">You are the orange cat. Mommi seh you fat. But you no fat you fluffi no no mi put on a diet. Still mommi doesn't believe you, so you've decided to lost some fats by taking a walk. You have to lose 500 calo before mommi  home (Answer the questions by the white cat to lose calo). (<b>warning: this game is not for impatient people.)</b><br> Hold Left/Right Arrow for 2 seconds to start the game. Hold Left/Right Arrow to control the cat. </div>
 	</div>
 	<script>
 		const start = document.getElementById("startpoint");
@@ -474,7 +497,6 @@
 		let deltaTime = 0;
 		function movementLoop(currentTime) {
 			deltaTime = currentTime - pastTime;
-			console.log(stop);
 			if (stop) {
 				character.src = "images/idle1.png";
 				frameIndex = 0;
@@ -586,5 +608,14 @@
 				start.style.display = "flex";
 			}
 		});
+		function reStart() {
+			character.style.left = "100px";
+			meet = 0;
+			backGround[0].style.left = "0vh";
+			backGround[1].style.left = "200vh";
+			backGround[2].style.left = "-200vh";
+			pointCounter = 0;
+			document.getElementById("point-box").innerHTML = pointCounter + " calo";
+		}
 	</script>
 </body>
